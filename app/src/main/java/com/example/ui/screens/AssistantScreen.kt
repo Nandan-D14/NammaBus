@@ -15,6 +15,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -54,9 +56,18 @@ class AssistantViewModel : ViewModel() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AssistantScreen(viewModel: AssistantViewModel = viewModel()) {
+    val haptic = LocalHapticFeedback.current
     val messages by viewModel.messages.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     var inputText by remember { mutableStateOf("") }
+
+    val externalQuery by com.example.data.AppState.aiQuery.collectAsState()
+    LaunchedEffect(externalQuery) {
+        externalQuery?.let { query ->
+            viewModel.sendMessage(query)
+            com.example.data.AppState.clearVoiceQuery()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -105,6 +116,7 @@ fun AssistantScreen(viewModel: AssistantViewModel = viewModel()) {
             Spacer(modifier = Modifier.width(8.dp))
             FloatingActionButton(
                 onClick = { 
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     viewModel.sendMessage(inputText)
                     inputText = ""
                 },

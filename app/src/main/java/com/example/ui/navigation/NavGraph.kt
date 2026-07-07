@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.Commute
+import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Report
 import androidx.compose.material.icons.outlined.Assistant
 import androidx.compose.material.icons.outlined.Commute
+import androidx.compose.material.icons.outlined.Leaderboard
 import androidx.compose.material.icons.outlined.Report
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -26,18 +28,21 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.ui.screens.AssistantScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.ReportsScreen
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector, val activeIcon: ImageVector) {
     object Home : Screen("home", "Live Tracking", Icons.Outlined.Commute, Icons.Filled.Commute)
     object Assistant : Screen("assistant", "AI Copilot", Icons.Outlined.Assistant, Icons.Filled.Assistant)
     object Reports : Screen("reports", "Reports", Icons.Outlined.Report, Icons.Filled.Report)
+    object Profile : Screen("profile", "Community", Icons.Outlined.Leaderboard, Icons.Filled.Leaderboard)
 }
 
 val bottomNavItems = listOf(
     Screen.Home,
     Screen.Assistant,
-    Screen.Reports
+    Screen.Reports,
+    Screen.Profile
 )
 
 @Composable
@@ -83,9 +88,22 @@ fun MainAppGraph() {
             startDestination = Screen.Home.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Home.route) { HomeScreen() }
+            composable(Screen.Home.route) { 
+                HomeScreen(
+                    onNavigateToAssistant = {
+                        navController.navigate(Screen.Assistant.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
+            }
             composable(Screen.Assistant.route) { AssistantScreen() }
             composable(Screen.Reports.route) { ReportsScreen() }
+            composable(Screen.Profile.route) { ProfileScreen() }
         }
     }
 }

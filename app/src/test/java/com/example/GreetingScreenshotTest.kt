@@ -22,7 +22,7 @@ class GreetingScreenshotTest {
 
   @Test
   fun greeting_screenshot() {
-    composeTestRule.setContent { BusLensTheme { HomeScreen() } }
+    composeTestRule.setContent { BusLensTheme { HomeScreen(onNavigateToAssistant = {}) } }
 
     composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/home_screen.png")
   }
