@@ -50,7 +50,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun HomeScreen(onNavigateToAssistant: () -> Unit) {
+fun HomeScreen(onNavigateToAssistant: () -> Unit, onNavigateToReports: () -> Unit) {
     val haptic = LocalHapticFeedback.current
     val trustScore by AppState.trustScore.collectAsState()
     val searchQuery by AppState.searchQuery.collectAsState()
@@ -67,6 +67,7 @@ fun HomeScreen(onNavigateToAssistant: () -> Unit) {
             allRoutes
         } else {
             allRoutes.filter {
+                it.source.contains(searchQuery, ignoreCase = true) ||
                 it.destination.contains(searchQuery, ignoreCase = true) ||
                 it.routeNumber.contains(searchQuery, ignoreCase = true)
             }
@@ -126,7 +127,7 @@ fun HomeScreen(onNavigateToAssistant: () -> Unit) {
                                 .fillMaxWidth()
                                 .padding(16.dp),
                             shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color.White)
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                         ) {
                             Column(
                                 modifier = Modifier.padding(24.dp),
@@ -135,21 +136,21 @@ fun HomeScreen(onNavigateToAssistant: () -> Unit) {
                                 Icon(
                                     Icons.Default.Search,
                                     contentDescription = null,
-                                    tint = Color.Gray,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(48.dp)
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Text(
                                     "No bus routes found for \"$searchQuery\"",
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.DarkGray,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     textAlign = TextAlign.Center
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    "Try another destination or check your spelling.",
+                                    "Try another source, destination, or check your spelling.",
                                     fontSize = 12.sp,
-                                    color = Color.Gray,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center
                                 )
                             }
@@ -169,7 +170,8 @@ fun HomeScreen(onNavigateToAssistant: () -> Unit) {
                             },
                             onCardClick = {
                                 selectedRouteForDetail = route
-                            }
+                            },
+                            onNavigateToReports = onNavigateToReports
                         )
                     }
                 }
@@ -245,7 +247,7 @@ fun NotificationTicker() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF0F172A))
+            .background(MaterialTheme.colorScheme.primary)
             .padding(vertical = 10.dp)
     ) {
         Row(
@@ -256,7 +258,7 @@ fun NotificationTicker() {
         ) {
             Text(
                 text = tickerText,
-                color = Color(0xFF39FF14), // Cyber glow neon green
+                color = MaterialTheme.colorScheme.tertiary, // Neon highlight
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -318,11 +320,19 @@ fun InteractiveMapHeader(
         label = "marker_3"
     )
 
+    val roadColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+    val trackedRoadColor = MaterialTheme.colorScheme.secondary
+    val route500DColor = MaterialTheme.colorScheme.secondary
+    val onPrimaryColor = MaterialTheme.colorScheme.onPrimary
+    val route335EColor = MaterialTheme.colorScheme.tertiary // Emerald Green
+    val routeG3Color = Color(0xFFEC4899) // Pink
+    val userAnchorColor = MaterialTheme.colorScheme.tertiary
+    
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(280.dp)
-            .background(Color(0xFF0B0F19)) // Deepest space dark base
+            .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Canvas(
             modifier = Modifier
@@ -368,9 +378,6 @@ fun InteractiveMapHeader(
                     }
                 }
         ) {
-            val roadColor = Color(0xFF1E293B)
-            val trackedRoadColor = Color(0xFF00E5FF)
-
             // ROAD 1 Curve
             val path1 = Path().apply {
                 moveTo(0f, size.height * 0.35f)
@@ -444,35 +451,35 @@ fun InteractiveMapHeader(
             // Draw glowing custom bus markers
             // Bus 1: Route 500D Blue
             drawCircle(
-                color = Color(0xFF00E5FF).copy(alpha = if (activeTrackedRoute?.routeNumber == "500D") pulseAlpha else 0.3f),
+                color = route500DColor.copy(alpha = if (activeTrackedRoute?.routeNumber == "500D") pulseAlpha else 0.3f),
                 radius = if (activeTrackedRoute?.routeNumber == "500D") 24.dp.toPx() else 14.dp.toPx(),
                 center = busPos1
             )
-            drawCircle(color = Color.White, radius = 6.dp.toPx(), center = busPos1)
-            drawCircle(color = Color(0xFF00E5FF), radius = 4.dp.toPx(), center = busPos1)
+            drawCircle(color = onPrimaryColor, radius = 6.dp.toPx(), center = busPos1)
+            drawCircle(color = route500DColor, radius = 4.dp.toPx(), center = busPos1)
 
             // Bus 2: Route 335E Emerald Green
             drawCircle(
-                color = Color(0xFF10B981).copy(alpha = if (activeTrackedRoute?.routeNumber == "335E") pulseAlpha else 0.3f),
+                color = route335EColor.copy(alpha = if (activeTrackedRoute?.routeNumber == "335E") pulseAlpha else 0.3f),
                 radius = if (activeTrackedRoute?.routeNumber == "335E") 24.dp.toPx() else 14.dp.toPx(),
                 center = busPos2
             )
-            drawCircle(color = Color.White, radius = 6.dp.toPx(), center = busPos2)
-            drawCircle(color = Color(0xFF10B981), radius = 4.dp.toPx(), center = busPos2)
+            drawCircle(color = onPrimaryColor, radius = 6.dp.toPx(), center = busPos2)
+            drawCircle(color = route335EColor, radius = 4.dp.toPx(), center = busPos2)
 
             // Bus 3: Route G-3 Magenta/Pink
             drawCircle(
-                color = Color(0xFFEC4899).copy(alpha = if (activeTrackedRoute?.routeNumber == "G-3") pulseAlpha else 0.3f),
+                color = routeG3Color.copy(alpha = if (activeTrackedRoute?.routeNumber == "G-3") pulseAlpha else 0.3f),
                 radius = if (activeTrackedRoute?.routeNumber == "G-3") 24.dp.toPx() else 14.dp.toPx(),
                 center = busPos3
             )
-            drawCircle(color = Color.White, radius = 6.dp.toPx(), center = busPos3)
-            drawCircle(color = Color(0xFFEC4899), radius = 4.dp.toPx(), center = busPos3)
+            drawCircle(color = onPrimaryColor, radius = 6.dp.toPx(), center = busPos3)
+            drawCircle(color = routeG3Color, radius = 4.dp.toPx(), center = busPos3)
 
             // Draw User Base Station Anchor
             val stationPos = Offset(size.width * 0.45f, size.height * 0.55f)
-            drawCircle(color = Color.White.copy(alpha = 0.2f), radius = 18.dp.toPx(), center = stationPos)
-            drawCircle(color = Color(0xFF39FF14), radius = 6.dp.toPx(), center = stationPos)
+            drawCircle(color = onPrimaryColor.copy(alpha = 0.2f), radius = 18.dp.toPx(), center = stationPos)
+            drawCircle(color = userAnchorColor, radius = 6.dp.toPx(), center = stationPos)
 
             // Active Track Target Overlay
             if (activeTrackedRoute != null) {
@@ -483,7 +490,7 @@ fun InteractiveMapHeader(
                 }
                 // Connect bus tracking vector
                 drawLine(
-                    color = Color(0xFF39FF14),
+                    color = userAnchorColor,
                     start = stationPos,
                     end = targetBusPos,
                     strokeWidth = 2.dp.toPx(),
@@ -500,7 +507,7 @@ fun InteractiveMapHeader(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(Color.Transparent, Color(0xFF0F172A).copy(alpha = 0.95f))
+                        colors = listOf(Color.Transparent, MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
                     )
                 )
         )
@@ -515,13 +522,13 @@ fun InteractiveMapHeader(
                     modifier = Modifier
                         .size(10.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color(0xFF39FF14))
+                        .background(MaterialTheme.colorScheme.tertiary)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     "LIVE COMMUTER INTELLIGENCE",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF39FF14),
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp
                 )
@@ -531,13 +538,13 @@ fun InteractiveMapHeader(
                 text = if (activeTrackedRoute != null) "Tracking Active: Route ${activeTrackedRoute.routeNumber}" else "Bengaluru Transport Network",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = MaterialTheme.colorScheme.onBackground
             )
             if (activeTrackedRoute != null) {
                 Text(
                     text = "Connecting to live community telemetry...",
                     fontSize = 11.sp,
-                    color = Color.LightGray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.clickable { onClearTrack() }
                 )
             }
@@ -556,9 +563,9 @@ fun GlassmorphicSearchBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .shadow(16.dp, RoundedCornerShape(24.dp), spotColor = Color.Black.copy(alpha = 0.1f)),
+            .shadow(16.dp, RoundedCornerShape(24.dp), spotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.9f))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             OutlinedTextField(
@@ -570,15 +577,15 @@ fun GlassmorphicSearchBar(
                     onQueryChange(it)
                 },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Search routes or destination...", color = Color.Gray, fontSize = 14.sp) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = Color.Gray) },
+                placeholder = { Text("Search routes, source, or destination...", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onQueryChange("")
                         }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear search", tint = Color.Gray)
+                            Icon(Icons.Default.Clear, contentDescription = "Clear search", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 },
@@ -586,8 +593,8 @@ fun GlassmorphicSearchBar(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = Color(0xFFF1F5F9),
-                    unfocusedContainerColor = Color(0xFFF1F5F9)
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
                 ),
                 singleLine = true
             )
@@ -607,7 +614,7 @@ fun GlassmorphicSearchBar(
                                 if (query.equals(chipLabel, ignoreCase = true)) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
-                                    Color(0xFFE2E8F0)
+                                    Color(0xFFE0E0E0)
                                 }
                             )
                             .clickable {
@@ -622,7 +629,7 @@ fun GlassmorphicSearchBar(
                     ) {
                         Text(
                             text = chipLabel,
-                            color = if (query.equals(chipLabel, ignoreCase = true)) Color.White else Color(0xFF334155),
+                            color = if (query.equals(chipLabel, ignoreCase = true)) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -669,7 +676,7 @@ fun FloatingVoiceButton(
             shape = RoundedCornerShape(50),
             modifier = Modifier.size(56.dp)
         ) {
-            Icon(Icons.Default.Mic, contentDescription = "Voice Assistant", tint = Color.White)
+            Icon(Icons.Default.Mic, contentDescription = "Voice Assistant", tint = MaterialTheme.colorScheme.onPrimary)
         }
     }
 }
@@ -719,7 +726,7 @@ fun VoiceInteractionModal(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A)) // High-end dark theme voice HUD
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
                 modifier = Modifier.padding(28.dp),
@@ -727,7 +734,7 @@ fun VoiceInteractionModal(
             ) {
                 Text(
                     text = "AI CO-PILOT ASSISTANT",
-                    color = Color(0xFF39FF14),
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.5.sp
@@ -743,7 +750,7 @@ fun VoiceInteractionModal(
                         modifier = Modifier
                             .size(60.dp * radarScale)
                             .clip(RoundedCornerShape(50))
-                            .background(Color(0xFF00E5FF).copy(alpha = radarAlpha))
+                            .background(MaterialTheme.colorScheme.secondary.copy(alpha = radarAlpha))
                     )
                     // Core mic fab
                     Box(
@@ -752,26 +759,26 @@ fun VoiceInteractionModal(
                             .clip(RoundedCornerShape(50))
                             .background(
                                 brush = Brush.radialGradient(
-                                    colors = listOf(Color(0xFF00E5FF), Color(0xFF006A6A))
+                                    colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.primary)
                                 )
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Default.Mic, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                        Icon(Icons.Default.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(28.dp))
                     }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
                     text = displayStatus,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = if (detectedWords.isNotBlank()) detectedWords else "Say your travel queries...",
-                    color = Color.LightGray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Light,
                     textAlign = TextAlign.Center,
@@ -781,7 +788,7 @@ fun VoiceInteractionModal(
                 Text(
                     "Simulating speech input automatically...",
                     fontSize = 10.sp,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 )
             }
         }
@@ -791,10 +798,10 @@ fun VoiceInteractionModal(
 @Composable
 fun OccupancyIndicator(level: String) {
     val (color, label) = when (level.lowercase()) {
-        "empty", "light" -> Color(0xFF10B981) to "Light"
-        "moderate" -> Color(0xFFF59E0B) to "Moderate"
-        "full", "crowded" -> Color(0xFFEF4444) to "Full"
-        else -> Color.Gray to "Unknown"
+        "empty", "light" -> MaterialTheme.colorScheme.tertiary to "Light"
+        "moderate" -> Color(0xFFFFC107) to "Moderate"
+        "full", "crowded" -> Color.Red to "Full"
+        else -> MaterialTheme.colorScheme.onSurfaceVariant to "Unknown"
     }
 
     Row(
@@ -838,7 +845,7 @@ fun SectionTitle(title: String) {
                     .background(MaterialTheme.colorScheme.primary)
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
-                Text("LIVE FEED", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
+                Text("LIVE FEED", color = MaterialTheme.colorScheme.onPrimary, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp)
             }
         }
     }
@@ -849,7 +856,8 @@ fun BusRouteCard(
     route: BusRoute,
     isCurrentlyTracked: Boolean,
     onTrackClick: () -> Unit,
-    onCardClick: () -> Unit
+    onCardClick: () -> Unit,
+    onNavigateToReports: () -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
     Card(
@@ -862,11 +870,11 @@ fun BusRouteCard(
             },
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentlyTracked) Color(0xFFEEF2F6) else MaterialTheme.colorScheme.tertiary
+            containerColor = if (isCurrentlyTracked) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface
         ),
         border = androidx.compose.foundation.BorderStroke(
             width = if (isCurrentlyTracked) 2.dp else 1.dp,
-            color = if (isCurrentlyTracked) Color(0xFF00E5FF) else com.example.ui.theme.CardBorderAI
+            color = if (isCurrentlyTracked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
         )
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
@@ -902,7 +910,7 @@ fun BusRouteCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "to ${route.destination}",
+                            text = "${route.source} → ${route.destination}",
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 6.dp)
@@ -912,7 +920,7 @@ fun BusRouteCard(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(Color.White)
+                        .background(MaterialTheme.colorScheme.onPrimary)
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
@@ -961,16 +969,40 @@ fun BusRouteCard(
                             onTrackClick()
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isCurrentlyTracked) Color(0xFFEF4444) else MaterialTheme.colorScheme.primary
+                            containerColor = if (isCurrentlyTracked) Color.Red else MaterialTheme.colorScheme.primary
                         ),
                         shape = RoundedCornerShape(50)
                     ) {
                         Text(
                             text = if (isCurrentlyTracked) "Stop tracking" else "Track Live",
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     }
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Are you inside this bus?",
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Medium
+                )
+                OutlinedButton(
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onNavigateToReports()
+                    },
+                    shape = RoundedCornerShape(50),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    modifier = Modifier.height(32.dp)
+                ) {
+                    Text("Report Status", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -984,7 +1016,7 @@ fun TrustScoreWidget(score: Int) {
             .fillMaxWidth()
             .padding(16.dp),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
@@ -998,7 +1030,7 @@ fun TrustScoreWidget(score: Int) {
                     .background(Color(0xFFFFF7ED)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.Star, contentDescription = "Trust Score", tint = Color(0xFFEA580C), modifier = Modifier.size(24.dp))
+                Icon(Icons.Default.Star, contentDescription = "Trust Score", tint = Color(0xFFFF9800), modifier = Modifier.size(24.dp))
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -1024,7 +1056,7 @@ fun CommunitySignalCard(signal: CommunitySignal) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp)
     ) {
         Row(
@@ -1041,7 +1073,7 @@ fun CommunitySignalCard(signal: CommunitySignal) {
                 Icon(
                     imageVector = if (signal.type == "alert") Icons.Default.Star else Icons.Rounded.LocationOn,
                     contentDescription = null,
-                    tint = if (signal.type == "alert") Color(0xFFEA580C) else Color(0xFF006A6A),
+                    tint = if (signal.type == "alert") Color(0xFFFF9800) else MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -1065,10 +1097,10 @@ fun CommunitySignalCard(signal: CommunitySignal) {
 fun VerifiedBadge() {
     Box(
         modifier = Modifier
-            .shadow(4.dp, RoundedCornerShape(50), spotColor = Color(0xFF10B981), ambientColor = Color(0xFF10B981))
+            .shadow(4.dp, RoundedCornerShape(50), spotColor = MaterialTheme.colorScheme.tertiary, ambientColor = MaterialTheme.colorScheme.tertiary)
             .background(
                 brush = Brush.horizontalGradient(
-                    colors = listOf(Color(0xFF10B981), Color(0xFF06B6D4))
+                    colors = listOf(MaterialTheme.colorScheme.tertiary, Color(0xFF06B6D4))
                 ),
                 shape = RoundedCornerShape(50)
             )
@@ -1077,7 +1109,7 @@ fun VerifiedBadge() {
     ) {
         Text(
             text = "VERIFIED",
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onPrimary,
             fontSize = 9.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = 0.5.sp

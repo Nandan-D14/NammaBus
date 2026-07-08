@@ -62,7 +62,7 @@ fun ProfileScreen() {
                 .fillMaxSize()
                 .widthIn(max = 600.dp)
                 .align(Alignment.CenterHorizontally),
-            contentPadding = PaddingValues(bottom = 32.dp)
+            contentPadding = PaddingValues(bottom = 110.dp)
         ) {
             // PROFILE CARD
             item {
@@ -70,9 +70,9 @@ fun ProfileScreen() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp)
-                        .shadow(12.dp, RoundedCornerShape(28.dp), spotColor = Color.Black.copy(alpha = 0.15f)),
+                        .shadow(12.dp, RoundedCornerShape(28.dp), spotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)),
                     shape = RoundedCornerShape(28.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth()
@@ -84,7 +84,7 @@ fun ProfileScreen() {
                                 .height(80.dp)
                                 .background(
                                     Brush.horizontalGradient(
-                                        colors = listOf(Color(0xFF00E5FF), Color(0xFF006A6A))
+                                        colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.secondary)
                                     )
                                 )
                         )
@@ -101,18 +101,18 @@ fun ProfileScreen() {
                                     .offset(y = (-56).dp)
                                     .size(80.dp)
                                     .shadow(8.dp, CircleShape)
-                                    .border(4.dp, Color.White, CircleShape)
+                                    .border(4.dp, MaterialTheme.colorScheme.onPrimary, CircleShape)
                                     .clip(CircleShape)
                                     .background(
                                         Brush.linearGradient(
-                                            colors = listOf(Color(0xFF0F172A), Color(0xFF1E293B))
+                                            colors = listOf(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.surfaceVariant)
                                         )
                                     ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = "AK",
-                                    color = Color(0xFF39FF14), // Cyber neon green
+                                    color = MaterialTheme.colorScheme.secondary, // Cyber neon green
                                     fontSize = 28.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
@@ -126,17 +126,17 @@ fun ProfileScreen() {
                                     text = "Aravind K.",
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF0F172A)
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
 
                                 // Trust Rank Badge
                                 Box(
                                     modifier = Modifier
-                                        .shadow(4.dp, RoundedCornerShape(50), spotColor = Color(0xFF00E5FF))
+                                        .shadow(4.dp, RoundedCornerShape(50), spotColor = MaterialTheme.colorScheme.secondary)
                                         .background(
                                             Brush.horizontalGradient(
-                                                colors = listOf(Color(0xFF006A6A), Color(0xFF00E5FF))
+                                                colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.secondary)
                                             ),
                                             shape = RoundedCornerShape(50)
                                         )
@@ -149,12 +149,12 @@ fun ProfileScreen() {
                                         Icon(
                                             imageVector = Icons.Default.MilitaryTech,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Text(
                                             text = rankName.uppercase(),
-                                            color = Color.White,
+                                            color = MaterialTheme.colorScheme.onPrimary,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.ExtraBold,
                                             letterSpacing = 0.5.sp
@@ -174,12 +174,12 @@ fun ProfileScreen() {
                                         text = "$trustScore Points",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
-                                        color = Color(0xFF334155)
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
                                         text = "Next: $nextRankName ($nextThreshold pts)",
                                         fontSize = 11.sp,
-                                        color = Color(0xFF64748B),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
@@ -190,8 +190,8 @@ fun ProfileScreen() {
                                         .fillMaxWidth()
                                         .height(8.dp)
                                         .clip(RoundedCornerShape(50)),
-                                    color = Color(0xFF00E5FF),
-                                    trackColor = Color(0xFFE2E8F0)
+                                    color = MaterialTheme.colorScheme.secondary,
+                                    trackColor = Color(0xFFE0E0E0)
                                 )
 
                                 Spacer(modifier = Modifier.height(24.dp))
@@ -205,31 +205,31 @@ fun ProfileScreen() {
                                         icon = Icons.Default.Campaign,
                                         value = reportsCount.toString(),
                                         label = "Reports",
-                                        tint = Color(0xFF006A6A)
+                                        tint = MaterialTheme.colorScheme.secondary
                                     )
                                     Box(
                                         modifier = Modifier
                                             .width(1.dp)
                                             .height(40.dp)
-                                            .background(Color(0xFFE2E8F0))
+                                            .background(Color(0xFFE0E0E0))
                                     )
                                     ProfileStatItem(
                                         icon = Icons.Default.ThumbUp,
                                         value = upvotesCount.toString(),
                                         label = "Upvotes",
-                                        tint = Color(0xFFEA580C)
+                                        tint = Color(0xFFFF9800)
                                     )
                                     Box(
                                         modifier = Modifier
                                             .width(1.dp)
                                             .height(40.dp)
-                                            .background(Color(0xFFE2E8F0))
+                                            .background(Color(0xFFE0E0E0))
                                     )
                                     ProfileStatItem(
                                         icon = Icons.Default.Whatshot,
                                         value = "$streakCount Days",
                                         label = "Streak",
-                                        tint = Color(0xFFEF4444)
+                                        tint = Color.Red
                                     )
                                 }
                             }
@@ -257,12 +257,12 @@ fun ProfileScreen() {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(Color(0xFFECFDF5))
+                            .background(Color(0xFFF1F8E9))
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
                             text = "LIVE RANKINGS",
-                            color = Color(0xFF047857),
+                            color = Color(0xFF33691E),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 0.5.sp
@@ -301,12 +301,12 @@ fun ProfileStatItem(
             text = value,
             fontWeight = FontWeight.ExtraBold,
             fontSize = 16.sp,
-            color = Color(0xFF0F172A)
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = label,
             fontSize = 11.sp,
-            color = Color(0xFF64748B)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -316,14 +316,14 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
     val containerColor = if (entry.isCurrentUser) {
         Color(0xFFF8FAFC)
     } else {
-        Color.White
+        MaterialTheme.colorScheme.onPrimary
     }
 
     val borderModifier = if (entry.isCurrentUser) {
         Modifier.border(
             width = 2.dp,
             brush = Brush.horizontalGradient(
-                colors = listOf(Color(0xFF00E5FF), Color(0xFF39FF14))
+                colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.secondary)
             ),
             shape = RoundedCornerShape(20.dp)
         )
@@ -346,7 +346,7 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
             .shadow(
                 elevation = if (entry.isCurrentUser) 6.dp else 1.dp,
                 shape = RoundedCornerShape(20.dp),
-                spotColor = Color.Black.copy(alpha = 0.05f)
+                spotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
             ),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor)
@@ -374,7 +374,7 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                     Text(
                         text = "#${entry.rank}",
                         fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFF64748B),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp
                     )
                 }
@@ -389,9 +389,9 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                     .clip(CircleShape)
                     .background(
                         if (entry.isCurrentUser) {
-                            Brush.linearGradient(colors = listOf(Color(0xFF0F172A), Color(0xFF1E293B)))
+                            Brush.linearGradient(colors = listOf(MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.surfaceVariant))
                         } else {
-                            Brush.linearGradient(colors = listOf(Color(0xFFF1F5F9), Color(0xFFE2E8F0)))
+                            Brush.linearGradient(colors = listOf(Color(0xFFF1F5F9), Color(0xFFE0E0E0)))
                         }
                     ),
                 contentAlignment = Alignment.Center
@@ -400,7 +400,7 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                     text = entry.avatarLetters,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
-                    color = if (entry.isCurrentUser) Color(0xFF39FF14) else Color(0xFF475569)
+                    color = if (entry.isCurrentUser) MaterialTheme.colorScheme.secondary else Color(0xFF475569)
                 )
             }
 
@@ -418,13 +418,13 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                         text = entry.name,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
-                        color = Color(0xFF0F172A)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     if (entry.isCurrentUser) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFFECFDF5))
+                                .background(Color(0xFFF1F8E9))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
@@ -444,13 +444,13 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                     Icon(
                         imageVector = Icons.Default.MilitaryTech,
                         contentDescription = null,
-                        tint = Color(0xFF006A6A),
+                        tint = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
                         text = entry.trustRankName,
                         fontSize = 11.sp,
-                        color = Color(0xFF64748B),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -464,12 +464,12 @@ fun LeaderboardCard(entry: LeaderboardEntry) {
                     text = "${entry.trustScore}",
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 16.sp,
-                    color = Color(0xFF006A6A)
+                    color = MaterialTheme.colorScheme.secondary
                 )
                 Text(
                     text = "${entry.reportsCount} reps",
                     fontSize = 10.sp,
-                    color = Color(0xFF64748B)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

@@ -54,7 +54,7 @@ fun RouteDetailModal(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.5f))
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                 .clickable { onDismiss() },
             contentAlignment = Alignment.BottomCenter
         ) {
@@ -67,7 +67,7 @@ fun RouteDetailModal(
                     .shadow(24.dp, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)),
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF0F172A) // Sleek space-navy base
+                    containerColor = MaterialTheme.colorScheme.background
                 )
             ) {
                 Column(
@@ -86,7 +86,7 @@ fun RouteDetailModal(
                             modifier = Modifier
                                 .size(width = 48.dp, height = 4.dp)
                                 .clip(RoundedCornerShape(50))
-                                .background(Color.DarkGray)
+                                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
                         )
                     }
 
@@ -104,14 +104,14 @@ fun RouteDetailModal(
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(
                                         Brush.linearGradient(
-                                            colors = listOf(Color(0xFF00E5FF), Color(0xFF006A6A))
+                                            colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.secondary)
                                         )
                                     )
                                     .padding(horizontal = 14.dp, vertical = 6.dp)
                             ) {
                                 Text(
                                     text = route.routeNumber,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onPrimary,
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Black
                                 )
@@ -119,15 +119,15 @@ fun RouteDetailModal(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "to ${route.destination}",
+                                    text = "${route.source} → ${route.destination}",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onPrimary,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
                                     text = "Status: arriving in ${route.eta}",
                                     fontSize = 12.sp,
-                                    color = Color(0xFF00E5FF)
+                                    color = MaterialTheme.colorScheme.secondary
                                 )
                             }
                         }
@@ -137,13 +137,13 @@ fun RouteDetailModal(
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onDismiss()
                             },
-                            colors = IconButtonDefaults.iconButtonColors(containerColor = Color(0xFF1E293B))
+                            colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                            Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
 
-                    HorizontalDivider(color = Color(0xFF1E293B), modifier = Modifier.padding(vertical = 8.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
 
                     LazyColumn(
                         modifier = Modifier
@@ -195,25 +195,25 @@ fun RouteAIHeroCard(routeNumber: String) {
             .border(
                 width = 1.5.dp,
                 brush = Brush.horizontalGradient(
-                    colors = listOf(Color(0xFF00E5FF), Color(0xFF39FF14))
+                    colors = listOf(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.tertiary)
                 ),
                 shape = RoundedCornerShape(24.dp)
             ),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.Default.AutoAwesome,
                     contentDescription = null,
-                    tint = Color(0xFF39FF14),
+                    tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "AI COPILOT METRICS",
-                    color = Color(0xFF39FF14),
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     letterSpacing = 1.2.sp
@@ -222,7 +222,7 @@ fun RouteAIHeroCard(routeNumber: String) {
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = "Based on local signals, route $routeNumber has high overall consistency today. Air filters inside are operating at maximum capacity, and delays near bottlenecks are down by 15%. Recommended departure is within 8 minutes to secure optimal seating.",
-                color = Color.LightGray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp,
                 lineHeight = 18.sp
             )
@@ -235,10 +235,10 @@ fun TimingCardSection(route: BusRoute) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            DetailHeader(icon = Icons.Default.Schedule, title = "Timings & Schedules", tint = Color(0xFF00E5FF))
+            DetailHeader(icon = Icons.Default.Schedule, title = "Timings & Schedules", tint = MaterialTheme.colorScheme.secondary)
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(
@@ -255,20 +255,20 @@ fun TimingCardSection(route: BusRoute) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF0F172A))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .padding(12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.TrendingUp,
                         contentDescription = null,
-                        tint = Color(0xFF39FF14),
+                        tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "Next arrival in ${route.eta} is on-time.",
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -281,32 +281,32 @@ fun TimingCardSection(route: BusRoute) {
 @Composable
 fun TimingBullet(label: String, time: String) {
     Column {
-        Text(text = label, color = Color.Gray, fontSize = 11.sp)
-        Text(text = time, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text(text = label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+        Text(text = time, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 14.sp)
     }
 }
 
 @Composable
 fun CrowdProfileSection(currentLevel: String) {
     val (color, label, index) = when (currentLevel.lowercase()) {
-        "empty", "light" -> Triple(Color(0xFF10B981), "Light (10-30% occupancy)", 0.2f)
-        "moderate" -> Triple(Color(0xFFF59E0B), "Moderate (45-65% occupancy)", 0.55f)
-        "full", "crowded" -> Triple(Color(0xFFEF4444), "Highly Crowded (85-98% occupancy)", 0.9f)
-        else -> Triple(Color.Gray, "Unknown", 0.1f)
+        "empty", "light" -> Triple(MaterialTheme.colorScheme.tertiary, "Light (10-30% occupancy)", 0.2f)
+        "moderate" -> Triple(Color(0xFFFFC107), "Moderate (45-65% occupancy)", 0.55f)
+        "full", "crowded" -> Triple(Color.Red, "Highly Crowded (85-98% occupancy)", 0.9f)
+        else -> Triple(MaterialTheme.colorScheme.onSurfaceVariant, "Unknown", 0.1f)
     }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            DetailHeader(icon = Icons.Default.Groups, title = "Crowdedness Profile", tint = Color(0xFFEF4444))
+            DetailHeader(icon = Icons.Default.Groups, title = "Crowdedness Profile", tint = Color.Red)
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = "Current State: $label",
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -325,7 +325,7 @@ fun CrowdProfileSection(currentLevel: String) {
 
                 values.forEachIndexed { i, valFraction ->
                     val isCurrentTime = i == 0 // simulated current block is 8:00 AM based on metadata
-                    val blockColor = if (isCurrentTime) color else Color.Gray.copy(alpha = 0.5f)
+                    val blockColor = if (isCurrentTime) color else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
 
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -342,7 +342,7 @@ fun CrowdProfileSection(currentLevel: String) {
                         Text(
                             text = hours[i].substringBefore(" "),
                             fontSize = 9.sp,
-                            color = if (isCurrentTime) Color.White else Color.Gray
+                            color = if (isCurrentTime) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -356,10 +356,10 @@ fun AirQualitySection() {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            DetailHeader(icon = Icons.Default.Air, title = "On-Board Environment", tint = Color(0xFF10B981))
+            DetailHeader(icon = Icons.Default.Air, title = "On-Board Environment", tint = MaterialTheme.colorScheme.tertiary)
             Spacer(modifier = Modifier.height(14.dp))
 
             Row(
@@ -367,13 +367,13 @@ fun AirQualitySection() {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text(text = "Air Quality Index", color = Color.Gray, fontSize = 11.sp)
-                    Text(text = "AQI 24 - Healthy", color = Color(0xFF10B981), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(text = "Air Quality Index", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                    Text(text = "AQI 24 - Healthy", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "CO2 Sensors", color = Color.Gray, fontSize = 11.sp)
-                    Text(text = "520 ppm (Ideal)", color = Color(0xFF10B981), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(text = "CO2 Sensors", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                    Text(text = "520 ppm (Ideal)", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -381,15 +381,15 @@ fun AirQualitySection() {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF0F172A))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .padding(horizontal = 12.dp, vertical = 8.dp)
                     .fillMaxWidth()
             ) {
-                Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = Color(0xFF00E5FF), modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "HEPA & Active Charcoal filters are turned ON.",
-                    color = Color.LightGray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
             }
@@ -402,7 +402,7 @@ fun FarePricingSection() {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             DetailHeader(icon = Icons.Default.ConfirmationNumber, title = "Fares & Payment Modes", tint = Color(0xFFFFB300))
@@ -413,24 +413,24 @@ fun FarePricingSection() {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text(text = "Base Fare", color = Color.Gray, fontSize = 11.sp)
-                    Text(text = "₹15.00", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(text = "Base Fare", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                    Text(text = "₹15.00", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
 
                 Column {
-                    Text(text = "AC Volvos", color = Color.Gray, fontSize = 11.sp)
-                    Text(text = "₹35.00", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(text = "AC Volvos", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                    Text(text = "₹35.00", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "Transit Pass", color = Color.Gray, fontSize = 11.sp)
-                    Text(text = "Accepted", color = Color(0xFF10B981), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text(text = "Transit Pass", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                    Text(text = "Accepted", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = "Scan QR or tap your digital SmartPass near the gate to board directly. Cash & UPI are accepted on-board.",
-                color = Color.Gray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp,
                 lineHeight = 15.sp
             )
@@ -460,10 +460,10 @@ fun ReviewsSection(routeNumber: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            DetailHeader(icon = Icons.Default.RateReview, title = "Passenger Feedbacks", tint = Color(0xFF00E5FF))
+            DetailHeader(icon = Icons.Default.RateReview, title = "Passenger Feedbacks", tint = MaterialTheme.colorScheme.secondary)
             Spacer(modifier = Modifier.height(14.dp))
 
             reviews.forEachIndexed { index, review ->
@@ -472,12 +472,12 @@ fun ReviewsSection(routeNumber: String) {
                         modifier = Modifier
                             .size(32.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF0F172A)),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = review.userName.take(2).uppercase(),
-                            color = Color(0xFF39FF14),
+                            color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp
                         )
@@ -489,7 +489,7 @@ fun ReviewsSection(routeNumber: String) {
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(text = review.userName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(text = review.userName, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             Row {
                                 repeat(review.rating) {
                                     Icon(Icons.Default.Star, contentDescription = null, tint = Color(0xFFFFB300), modifier = Modifier.size(10.dp))
@@ -497,11 +497,11 @@ fun ReviewsSection(routeNumber: String) {
                             }
                         }
                         Spacer(modifier = Modifier.height(2.dp))
-                        Text(text = review.text, color = Color.LightGray, fontSize = 12.sp, lineHeight = 16.sp)
+                        Text(text = review.text, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, lineHeight = 16.sp)
                     }
                 }
                 if (index < reviews.lastIndex) {
-                    HorizontalDivider(color = Color(0xFF0F172A), modifier = Modifier.padding(vertical = 12.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
                 }
             }
         }
@@ -515,6 +515,6 @@ fun DetailHeader(icon: ImageVector, title: String, tint: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         Spacer(modifier = Modifier.width(8.dp))
-        Text(text = title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text(text = title, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold, fontSize = 14.sp)
     }
 }

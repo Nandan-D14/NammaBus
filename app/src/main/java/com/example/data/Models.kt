@@ -2,6 +2,7 @@ package com.example.data
 
 data class BusRoute(
     val routeNumber: String,
+    val source: String,
     val destination: String,
     val eta: String,
     val confidence: Int,

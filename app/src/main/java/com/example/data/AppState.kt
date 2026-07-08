@@ -10,12 +10,12 @@ object AppState {
     }
 
     private val defaultRoutes = listOf(
-        BusRoute("500D", "Silk Board", "12 min", 94, "Moderate"),
-        BusRoute("335E", "Whitefield", "4 min", 98, "Full"),
-        BusRoute("G-3", "Electronic City", "22 min", 85, "Light"),
-        BusRoute("201", "Hebbal", "8 min", 91, "Light"),
-        BusRoute("356F", "Indiranagar", "15 min", 88, "Moderate"),
-        BusRoute("K-1", "Majestic", "18 min", 90, "Crowded")
+        BusRoute("500D", "Hebbal", "Silk Board", "12 min", 94, "Moderate"),
+        BusRoute("335E", "Majestic", "Whitefield", "4 min", 98, "Full"),
+        BusRoute("G-3", "Brigade Road", "Electronic City", "22 min", 85, "Light"),
+        BusRoute("201", "Domlur", "Hebbal", "8 min", 91, "Light"),
+        BusRoute("356F", "Electronic City", "Indiranagar", "15 min", 88, "Moderate"),
+        BusRoute("K-1", "Koramangala", "Majestic", "18 min", 90, "Crowded")
     )
 
     private val defaultSignals = listOf(
